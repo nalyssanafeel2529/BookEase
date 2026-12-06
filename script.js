@@ -18,6 +18,7 @@ var servicesGrid = document.getElementById("servicesGrid");
 var bookingsList = document.getElementById("bookingsList");
 var selectedService = "";
 var pendingBooking = null;
+var bookingsCache = [];
 
 function displayServices() {
     servicesGrid.innerHTML = "";
@@ -64,12 +65,15 @@ function chooseService(service) {
     document.getElementById("booking").scrollIntoView({ behavior: "smooth" });
 }
 
-function getBookings() {
-    return JSON.parse(localStorage.getItem("bookeaseBookings")) || [];
-}
+async function getBookings() {
+    var response = await fetch("/api/bookings");
 
-function saveBookings(bookings) {
-    localStorage.setItem("bookeaseBookings", JSON.stringify(bookings));
+    if (!response.ok) {
+        throw new Error("Unable to load appointments.");
+    }
+
+    bookingsCache = await response.json();
+    return bookingsCache;
 }
 
 document.getElementById("bookingForm").addEventListener("submit", function(event) {
@@ -84,21 +88,20 @@ document.getElementById("bookingForm").addEventListener("submit", function(event
     var time = document.getElementById("appointmentTime").value;
 
     var chosenDate = new Date(date + "T" + time);
+
     if (chosenDate <= new Date()) {
         alert("Please select a future date and time.");
         return;
     }
 
     pendingBooking = {
-        id: Date.now(),
         name: document.getElementById("customerName").value,
         email: document.getElementById("customerEmail").value,
         service: selectedService,
         date: date,
         time: time,
         notes: document.getElementById("appointmentNotes").value,
-        payment: "Pending",
-        status: "Confirmed"
+        payment: "Pending"
     };
 
     document.getElementById("paymentDetails").textContent =
@@ -109,91 +112,126 @@ document.getElementById("bookingForm").addEventListener("submit", function(event
     document.getElementById("paymentModal").style.display = "flex";
 });
 
-function completePayment() {
+async function completePayment() {
     if (!pendingBooking) {
         return;
     }
 
-    var bookings = getBookings();
-    pendingBooking.payment = document.getElementById("paymentMethod").value;
-    bookings.push(pendingBooking);
-    saveBookings(bookings);
+    var paymentButton = document.querySelector("#paymentModal button");
 
-    document.getElementById("paymentModal").style.display = "none";
-    document.getElementById("bookingForm").reset();
+    try {
+        pendingBooking.payment = document.getElementById("paymentMethod").value;
 
-    pendingBooking = null;
-    selectedService = "";
+        var response = await fetch("/api/bookings", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(pendingBooking)
+        });
 
-    displayBookings();
-    alert("Your appointment has been booked successfully!");
-    document.getElementById("bookings").scrollIntoView({ behavior: "smooth" });
+        var result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(result.error || "Booking could not be saved.");
+        }
+
+        document.getElementById("paymentModal").style.display = "none";
+        document.getElementById("bookingForm").reset();
+
+        pendingBooking = null;
+        selectedService = "";
+
+        await displayBookings();
+
+        alert("Your appointment has been booked successfully!");
+
+        document.getElementById("bookings").scrollIntoView({
+            behavior: "smooth"
+        });
+    } catch (error) {
+        alert(error.message);
+    }
 }
 
 function closePayment() {
     document.getElementById("paymentModal").style.display = "none";
 }
 
-function displayBookings() {
-    var bookings = getBookings();
-    bookingsList.innerHTML = "";
+async function displayBookings() {
+    try {
+        var bookings = await getBookings();
+        bookingsList.innerHTML = "";
 
-    if (bookings.length === 0) {
-        bookingsList.innerHTML = "<p>You have no appointments yet. Explore our services to make your first booking.</p>";
+        if (bookings.length === 0) {
+            bookingsList.innerHTML = "<p>You have no appointments yet. Explore our services to make your first booking.</p>";
+        }
+
+        bookings.forEach(function(booking) {
+            var card = document.createElement("div");
+            card.className = "booking-card";
+
+            var heading = document.createElement("h3");
+            heading.textContent = booking.service;
+
+            var details = document.createElement("p");
+            details.textContent = "Customer: " + booking.name +
+                " | Date: " + booking.date +
+                " | Time: " + booking.time;
+
+            var payment = document.createElement("p");
+            payment.textContent = "Payment method: " + booking.payment;
+
+            var status = document.createElement("p");
+            status.textContent = "Status: " + booking.status;
+
+            var cancel = document.createElement("button");
+            cancel.className = "cancel-button";
+            cancel.textContent = "Cancel Booking";
+            cancel.onclick = function() {
+                cancelBooking(booking.id);
+            };
+
+            card.appendChild(heading);
+            card.appendChild(details);
+            card.appendChild(payment);
+            card.appendChild(status);
+            card.appendChild(cancel);
+
+            bookingsList.appendChild(card);
+        });
+
+        updateDashboard(bookings);
+    } catch (error) {
+        bookingsList.innerHTML = "<p>Unable to load appointments. Please refresh the page.</p>";
+        console.error(error);
     }
-
-    bookings.forEach(function(booking) {
-        var card = document.createElement("div");
-        card.className = "booking-card";
-
-        var heading = document.createElement("h3");
-        heading.textContent = booking.service;
-
-        var details = document.createElement("p");
-        details.textContent = "Customer: " + booking.name +
-            " | Date: " + booking.date +
-            " | Time: " + booking.time;
-
-        var payment = document.createElement("p");
-        payment.textContent = "Payment method: " + booking.payment;
-
-        var status = document.createElement("p");
-        status.textContent = "Status: " + booking.status;
-
-        var cancel = document.createElement("button");
-        cancel.className = "cancel-button";
-        cancel.textContent = "Cancel Booking";
-        cancel.onclick = function() {
-            cancelBooking(booking.id);
-        };
-
-        card.appendChild(heading);
-        card.appendChild(details);
-        card.appendChild(payment);
-        card.appendChild(status);
-        card.appendChild(cancel);
-
-        bookingsList.appendChild(card);
-    });
-
-    updateDashboard();
 }
 
-function cancelBooking(id) {
+async function cancelBooking(id) {
     if (!confirm("Are you sure you want to cancel this appointment?")) {
         return;
     }
 
-    var bookings = getBookings().filter(function(booking) {
-        return booking.id !== id;
-    });
+    try {
+        var response = await fetch("/api/bookings/" + encodeURIComponent(id), {
+            method: "DELETE"
+        });
 
-    saveBookings(bookings);
-    displayBookings();
+        var result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(result.error || "Unable to cancel booking.");
+        }
+
+        await displayBookings();
+        alert("Your appointment has been cancelled.");
+    } catch (error) {
+        alert(error.message);
+    }
 }
 
-function updateDashboard() {
-    var bookings = getBookings();
+function updateDashboard(bookings) {
     var now = new Date();
 
     var upcoming = bookings.filter(function(booking) {

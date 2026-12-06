@@ -3,10 +3,11 @@
   "name": "bookease",
   "version": "1.0.0",
   "description": "BookEase Appointment Booking Application",
-  "main": "script.js",
+  "main": "server.js",
   "scripts": {
     "start": "node server.js"
   },
-  "dependencies": {},
-  "devDependencies": {}
+  "dependencies": {
+    "pg": "^8.16.3"
+  }
 }
