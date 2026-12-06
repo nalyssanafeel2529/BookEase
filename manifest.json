@@ -1,0 +1,18 @@
+
+{
+  "name": "BookEase Appointment Booking",
+  "short_name": "BookEase",
+  "description": "Discover services and book appointments easily.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f8f7ef",
+  "theme_color": "#41694e",
+  "icons": [
+    {
+      "src": "logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

@@ -1,0 +1,478 @@
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: rgb(248, 247, 239);
+    color: rgb(42, 65, 52);
+}
+
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 6%;
+    background: rgb(255, 255, 250);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.brand-logo {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    border-radius: 12px;
+}
+
+.logo-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    background: rgb(65, 105, 78);
+    color: white;
+    display: grid;
+    place-items: center;
+    font-size: 30px;
+}
+
+.logo h2 {
+    margin: 0;
+    color: rgb(49, 85, 62);
+    font-size: 23px;
+}
+
+.logo span {
+    font-size: 10px;
+    color: rgb(112, 130, 112);
+}
+
+nav {
+    display: flex;
+    gap: 27px;
+}
+
+nav a {
+    text-decoration: none;
+    color: rgb(66, 85, 71);
+    font-size: 14px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: rgb(91, 139, 99);
+}
+
+button, .primary-button {
+    border: none;
+    border-radius: 9px;
+    padding: 13px 21px;
+    background: rgb(69, 111, 79);
+    color: white;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+button:hover, .primary-button:hover {
+    background: rgb(43, 78, 54);
+    transform: translateY(-2px);
+}
+
+.profile-button {
+    background: rgb(232, 238, 226);
+    color: rgb(49, 85, 62);
+}
+
+.hero {
+    margin: 35px 6%;
+    padding: 65px 7%;
+    min-height: 350px;
+    border-radius: 24px;
+    background: linear-gradient(115deg, rgb(224, 233, 216), rgb(242, 239, 220));
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.hero-content {
+    max-width: 560px;
+}
+
+.welcome-label, .small-heading {
+    color: rgb(94, 126, 91);
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.hero h1 {
+    font-size: 43px;
+    line-height: 1.2;
+    margin: 18px 0;
+    color: rgb(42, 75, 52);
+}
+
+.hero p {
+    color: rgb(92, 110, 92);
+    line-height: 1.7;
+    margin-bottom: 27px;
+}
+
+.hero-decoration {
+    width: 230px;
+    height: 230px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.48);
+    display: grid;
+    place-items: center;
+    margin-right: 8%;
+}
+
+.hero-circle {
+    width: 175px;
+    height: 175px;
+    border: 2px solid rgb(125, 155, 119);
+    border-radius: 50%;
+    display: grid;
+    place-content: center;
+    text-align: center;
+}
+
+.hero-circle span {
+    font-size: 65px;
+    color: rgb(65, 105, 78);
+}
+
+.hero-circle p {
+    margin: 0;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+.location-section {
+    margin: 35px 6%;
+    padding: 23px 30px;
+    border-radius: 16px;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.location-section h3 {
+    margin: 0 0 7px;
+}
+
+.location-section p {
+    margin: 0;
+    color: rgb(119, 132, 117);
+    font-size: 13px;
+}
+
+.secondary-button {
+    background: rgb(232, 238, 226);
+    color: rgb(49, 85, 62);
+}
+
+.services-section, .booking-section, .bookings-section, .provider-section {
+    margin: 65px 6%;
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 25px;
+}
+
+.section-heading h2 {
+    font-size: 29px;
+    margin: 10px 0;
+}
+
+.section-heading p {
+    color: rgb(119, 132, 117);
+    font-size: 14px;
+}
+
+.service-count {
+    padding: 10px 15px;
+    border-radius: 20px;
+    background: rgb(229, 237, 224);
+    color: rgb(68, 103, 73);
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.service-card {
+    background: white;
+    border-radius: 17px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    transition: 0.2s;
+}
+
+.service-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.09);
+}
+
+.service-card img {
+    width: 100%;
+    height: 155px;
+    object-fit: cover;
+    background: rgb(229, 237, 224);
+}
+
+.service-info {
+    padding: 17px;
+}
+
+.service-info h3 {
+    margin: 0 0 8px;
+    color: rgb(49, 85, 62);
+}
+
+.service-info p {
+    color: rgb(125, 137, 123);
+    font-size: 12px;
+    min-height: 30px;
+}
+
+.service-info button {
+    width: 100%;
+    margin-top: 7px;
+}
+
+.booking-section, .provider-section {
+    background: rgb(255, 255, 250);
+    padding: 35px;
+    border-radius: 20px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+label {
+    font-size: 13px;
+    font-weight: bold;
+    color: rgb(68, 91, 70);
+}
+
+input, select {
+    padding: 13px;
+    border: 1px solid rgb(216, 225, 211);
+    border-radius: 8px;
+    background: white;
+    font-size: 14px;
+    width: 100%;
+}
+
+input:focus, select:focus {
+    outline: 2px solid rgb(153, 184, 147);
+}
+
+.booking-section form > button {
+    margin-top: 25px;
+}
+
+.booking-card {
+    background: white;
+    padding: 22px;
+    margin: 13px 0;
+    border-radius: 13px;
+    border-left: 5px solid rgb(100, 139, 99);
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+}
+
+.booking-card h3 {
+    margin-top: 0;
+}
+
+.booking-card p {
+    color: rgb(110, 125, 108);
+    font-size: 13px;
+}
+
+.cancel-button {
+    background: rgb(165, 78, 68);
+    margin-top: 8px;
+}
+
+.provider-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 17px;
+    margin: 25px 0;
+}
+
+.stat-card {
+    background: rgb(235, 240, 229);
+    padding: 22px;
+    border-radius: 13px;
+}
+
+.stat-card span {
+    font-size: 13px;
+    color: rgb(103, 122, 99);
+}
+
+.stat-card h2 {
+    font-size: 30px;
+    margin-bottom: 0;
+}
+
+.availability-box {
+    padding: 23px;
+    border: 1px solid rgb(220, 229, 215);
+    border-radius: 14px;
+    margin-top: 25px;
+}
+
+.availability-box input {
+    max-width: 180px;
+    margin: 10px 15px 15px 0;
+}
+
+.availability-box p {
+    color: rgb(105, 128, 99);
+    font-size: 13px;
+}
+
+footer {
+    background: rgb(43, 72, 52);
+    color: white;
+    text-align: center;
+    padding: 35px;
+}
+
+footer .logo {
+    justify-content: center;
+}
+
+footer .logo h2 {
+    color: white;
+}
+
+footer p {
+    color: rgb(215, 226, 211);
+    font-size: 13px;
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 20;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.modal-content {
+    background: rgb(255, 255, 250);
+    padding: 35px;
+    border-radius: 18px;
+    width: 100%;
+    max-width: 430px;
+    position: relative;
+}
+
+.modal-content h2 {
+    margin-top: 12px;
+}
+
+.modal-content p {
+    color: rgb(110, 125, 108);
+    line-height: 1.6;
+}
+
+.modal-content select {
+    margin: 10px 0 20px;
+}
+
+.modal-content .primary-button {
+    width: 100%;
+}
+
+.close-button {
+    position: absolute;
+    right: 15px;
+    top: 15px;
+    background: transparent;
+    color: rgb(49, 85, 62);
+    font-size: 25px;
+    padding: 3px 10px;
+}
+
+@media (max-width: 850px) {
+    .navbar {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .hero-decoration {
+        display: none;
+    }
+
+    .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 550px) {
+    .services-grid, .form-grid, .provider-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+        font-size: 33px;
+    }
+
+    .location-section {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 18px;
+    }
+
+    .booking-section, .provider-section {
+        padding: 20px;
+    }
+}

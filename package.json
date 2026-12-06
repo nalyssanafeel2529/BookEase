@@ -1,0 +1,12 @@
+
+{
+  "name": "bookease",
+  "version": "1.0.0",
+  "description": "BookEase Appointment Booking Application",
+  "main": "script.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}

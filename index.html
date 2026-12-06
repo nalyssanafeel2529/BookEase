@@ -1,0 +1,203 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BookEase</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#41694e">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo">
+            <img src="logo.svg" class="brand-logo" alt="BookEase Logo">
+            <div>
+                <h2>BookEase</h2>
+                <span>Your time, our priority</span>
+            </div>
+        </div>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#services">Services</a>
+            <a href="#bookings">My Bookings</a>
+            <a href="#provider">Provider</a>
+        </nav>
+
+        <button class="profile-button" onclick="showProfile()">My Profile</button>
+    </header>
+
+    <main>
+        <section class="hero" id="home">
+            <div class="hero-content">
+                <span class="welcome-label">WELCOME TO BOOKEASE</span>
+                <h1>Your time matters.<br>Book it with ease.</h1>
+                <p>Discover services, find available appointments and manage everything in one place.</p>
+                <a href="#services" class="primary-button">Explore Services</a>
+            </div>
+
+            <div class="hero-decoration">
+                <div class="hero-circle">
+                    <span>◷</span>
+                    <p>Less waiting.<br>More living.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="location-section">
+            <div>
+                <h3>Find services near you</h3>
+                <p>Discover convenient services around your location.</p>
+            </div>
+            <button class="secondary-button" onclick="findNearby()">Find Nearby Services</button>
+        </section>
+
+        <section class="services-section" id="services">
+            <div class="section-heading">
+                <div>
+                    <span class="small-heading">EXPLORE AND BOOK</span>
+                    <h2>What are you looking for?</h2>
+                    <p>Choose a category to get started.</p>
+                </div>
+                <span class="service-count">12 SERVICES</span>
+            </div>
+            <div class="services-grid" id="servicesGrid"></div>
+        </section>
+
+        <section class="booking-section" id="booking">
+            <div class="section-heading">
+                <div>
+                    <span class="small-heading">RESERVE YOUR SLOT</span>
+                    <h2>Book an appointment</h2>
+                    <p>Enter your details and choose your preferred time.</p>
+                </div>
+            </div>
+
+            <form id="bookingForm">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Your name</label>
+                        <input type="text" id="customerName" placeholder="Enter your full name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Email address</label>
+                        <input type="email" id="customerEmail" placeholder="Enter your email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Selected service</label>
+                        <input type="text" id="selectedService" placeholder="Choose a service above" readonly required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Appointment date</label>
+                        <input type="date" id="appointmentDate" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Appointment time</label>
+                        <input type="time" id="appointmentTime" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Additional details</label>
+                        <input type="text" id="appointmentNotes" placeholder="Optional message">
+                    </div>
+                </div>
+
+                <button type="submit" class="primary-button">Continue to Checkout</button>
+            </form>
+        </section>
+
+        <section class="bookings-section" id="bookings">
+            <div class="section-heading">
+                <div>
+                    <span class="small-heading">YOUR SCHEDULE</span>
+                    <h2>My Bookings</h2>
+                    <p>View and manage your appointments.</p>
+                </div>
+            </div>
+            <div id="bookingsList"></div>
+        </section>
+
+        <section class="provider-section" id="provider">
+            <div class="section-heading">
+                <div>
+                    <span class="small-heading">SERVICE MANAGEMENT</span>
+                    <h2>Provider Dashboard</h2>
+                    <p>Manage appointments and availability.</p>
+                </div>
+            </div>
+
+            <div class="provider-stats">
+                <div class="stat-card">
+                    <span>Total bookings</span>
+                    <h2 id="totalBookings">0</h2>
+                </div>
+                <div class="stat-card">
+                    <span>Upcoming bookings</span>
+                    <h2 id="upcomingBookings">0</h2>
+                </div>
+                <div class="stat-card">
+                    <span>Available services</span>
+                    <h2>12</h2>
+                </div>
+            </div>
+
+            <div class="availability-box">
+                <h3>Manage availability</h3>
+                <p>Set your availability for appointments.</p>
+                <label>Available from</label>
+                <input type="time" id="availableFrom" value="09:00">
+                <label>Available until</label>
+                <input type="time" id="availableUntil" value="18:00">
+                <button class="primary-button" onclick="saveAvailability()">Save Availability</button>
+                <p id="availabilityMessage"></p>
+            </div>
+
+            <div id="providerBookings"></div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="logo">
+            <img src="logo.svg" class="brand-logo" alt="BookEase Logo">
+            <h2>BookEase</h2>
+        </div>
+        <p>Your time, our priority.</p>
+        <p>Appointment booking made simple.</p>
+    </footer>
+
+    <div class="modal" id="paymentModal">
+        <div class="modal-content">
+            <button class="close-button" onclick="closePayment()">×</button>
+            <span class="small-heading">SECURE CHECKOUT DEMO</span>
+            <h2>Complete your booking</h2>
+            <p id="paymentDetails"></p>
+            <label>Payment method</label>
+            <select id="paymentMethod">
+                <option value="Card">Credit or Debit Card</option>
+                <option value="Cash">Pay at the service location</option>
+            </select>
+            <button class="primary-button" onclick="completePayment()">Confirm Booking</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+
+    <script>
+        if ("serviceWorker" in navigator) {
+            window.addEventListener("load", () => {
+                navigator.serviceWorker.register("/service-worker.js")
+                    .then(() => console.log("BookEase is ready for installation"))
+                    .catch(error => console.log("Service worker error:", error));
+            });
+        }
+    </script>
+
+</body>
+</html>
